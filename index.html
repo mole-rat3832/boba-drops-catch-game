@@ -1,81 +1,36 @@
+<!DOCTYPE html>
 <html>
   <head>
+    <meta charset="UTF-8">
     <title>boba catch</title>
-    <style>
-      body {
-        text-align: center;
-        font-family: Arial;
-        background-color: #f5e6d3;
-      }
-      canvas {
-        border: 2px solid black;
-        background-color: white;
-      }
-    </style>
+    <link rel="stylesheet" href="style.css">
   </head>
   <body>
-    <h1>Boba Catch (By Eamon T.)</h1>
-    <p>score: <span id="score">0</span></p>
-    <canvas id="c" width="400" height="500"></canvas>
-    <p>use left and right arrow keys</p>
-    <script>
-      var c = document.getElementById("c");
-      var ctx = c.getContext("2d");
-      var score = 0;
-      var basketX = 160;
-      var drops = [];
-      var left = false;
-      var right = false;
+    <header>
+      <h1>Boba Catch (By Eamon T.)</h1>
+      <p class="tagline">catch the boba pearls before they hit the ground!</p>
+    </header>
 
-      document.addEventListener("keydown", function (e) {
-        if (e.key == "ArrowLeft") left = true;
-        if (e.key == "ArrowRight") right = true;
-      });
-      document.addEventListener("keyup", function (e) {
-        if (e.key == "ArrowLeft") left = false;
-        if (e.key == "ArrowRight") right = false;
-      });
+    <main>
+      <p>score: <span id="score">0</span></p>
+      <canvas id="c" width="400" height="500"></canvas>
+      <p>use left and right arrow keys</p>
+    </main>
 
-      function game() {
-        ctx.clearRect(0, 0, 400, 500);
+    <section class="how-to">
+      <h2>how to play</h2>
+      <ul>
+        <li>left arrow moves the cup left</li>
+        <li>right arrow moves the cup right</li>
+        <li>every boba you catch is 1 point</li>
+        <li>if you miss one it just falls off, so keep going</li>
+      </ul>
+    </section>
 
-        if (left && basketX > 0) basketX -= 5;
-        if (right && basketX < 320) basketX += 5;
+    <footer>
+      <p>made for Vibecoding club</p>
+    </footer>
 
-        if (Math.random() < 0.02) {
-          drops.push({ x: Math.random() * 380 + 10, y: 0 });
-        }
-
-        for (var i = 0; i < drops.length; i++) {
-          drops[i].y += 3;
-          ctx.fillStyle = "black";
-          ctx.beginPath();
-          ctx.arc(drops[i].x, drops[i].y, 8, 0, Math.PI * 2);
-          ctx.fill();
-
-          if (
-            drops[i].y > 460 &&
-            drops[i].y < 480 &&
-            drops[i].x > basketX &&
-            drops[i].x < basketX + 80
-          ) {
-            score++;
-            document.getElementById("score").innerHTML = score;
-            drops.splice(i, 1);
-            i--;
-          } else if (drops[i].y > 500) {
-            drops.splice(i, 1);
-            i--;
-          }
-        }
-
-        ctx.fillStyle = "#8B4513";
-        ctx.fillRect(basketX, 470, 80, 20);
-
-        requestAnimationFrame(game);
-      }
-
-      game();
-    </script>
+    <script src="script.js"></script>
   </body>
 </html>
