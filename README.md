@@ -1,2 +1,4 @@
-boba game
-<img width="826" height="980" alt="image" src="https://github.com/user-attachments/assets/241e82a0-a895-45c5-b66d-95c7264dd983" />
+# Boba Catching Game made for the Boba Drops Vibecoding club project.
+## Made By **Eamon Tracy**.
+3 Files - *index.html, script.js, style,css*.
+Game Preview:
