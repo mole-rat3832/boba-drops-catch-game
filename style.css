@@ -34,3 +34,37 @@ canvas {
   box-shadow: 0 6px 15px rgba(0, 0, 0, 0.2);
   margin-top: 10px;
 }
+
+.tagline {
+  font-style: italic;
+  color: #8b5a33;
+  margin-top: 0;
+}
+
+.how-to {
+  background-color: #fffaf3;
+  border: 2px solid #6b3e1f;
+  border-radius: 12px;
+  width: 360px;
+  margin: 30px auto;
+  padding: 10px 20px;
+}
+
+.how-to h2 {
+  color: #6b3e1f;
+  margin: 10px 0;
+}
+
+.how-to ul {
+  text-align: left;
+  line-height: 1.6;
+}
+
+footer {
+  font-size: 14px;
+  color: #8b5a33;
+}
+
+footer p {
+  font-size: 14px;
+}
