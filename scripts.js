@@ -55,3 +55,14 @@ function game() {
 }
 
 game();
+
+function fitPage() {
+  document.body.style.zoom = 1;
+  var zoom = window.innerHeight / document.documentElement.scrollHeight;
+  if (zoom < 1) {
+    document.body.style.zoom = Math.max(zoom, 0.5);
+  }
+}
+
+window.addEventListener("resize", fitPage);
+fitPage();
